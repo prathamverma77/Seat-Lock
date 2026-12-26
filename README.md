@@ -1,0 +1,1 @@
+Starting the Seatlock project for more DB understanding
