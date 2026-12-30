@@ -29,9 +29,13 @@ CREATE TABLE IF NOT EXISTS seats (
 -- Bookings table (TODO: design this following the pattern above)
 CREATE TABLE IF NOT EXISTS bookings (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    -- TODO: reference which user made the booking (user_id -> users(id))
-    -- TODO: reference which seat is booked (seat_id -> seats(id))
-    -- TODO: decide booking status (e.g., held / confirmed / cancelled) + CHECK
-    -- TODO: decide how the DB prevents two confirmed bookings for the same seat
+
+    user_id INTEGER NOT NULL REFERENCES users(id),
+
+    seat_id INTEGER NOT NULL REFERENCES seats(id),
+
+    status VARCHAR(20) NOT NULL DEFAULT 'held'
+        CHECK (status IN ('held', 'confirmed', 'cancelled')),
+
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
