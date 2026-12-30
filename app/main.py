@@ -37,3 +37,20 @@ def get_events():
             return cur.fetchall()
 
 
+
+@app.get("/events/{event_id}/seats")
+def get_seats(event_id: int):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(
+                """
+                SELECT id, seat_label, status
+                FROM seats
+                WHERE event_id = %s
+                ORDER BY id
+                """,
+                (event_id,)
+            )
+
+            return cur.fetchall()
+
