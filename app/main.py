@@ -28,4 +28,12 @@ def health_check():
         "database": "connected"
     }
 
-    
+
+@app.get("/events")
+def get_events():
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("SELECT * FROM events")
+            return cur.fetchall()
+
+
