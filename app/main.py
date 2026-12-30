@@ -15,3 +15,17 @@ app = FastAPI(
 def root():
     return {"message":"Seatlock API is running"}
 
+
+@app.get("/health")
+def health_check():
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            cur.fetchone()
+
+    return {
+        "status": "healthy",
+        "database": "connected"
+    }
+
+    
