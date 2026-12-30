@@ -13,3 +13,19 @@ Create TABLE if NOT EXISTS events (
     description VARCHAR(225) NOT NULL,
     seats
 )
+
+-- Seats table
+Create TABLE if NOT EXISTS events (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    description VARCHAR(225) NOT NULL,
+    seats as reference
+)
+
+-- booking table
+Create TABLE if NOT EXISTS bookings (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    description VARCHAR(225) NOT NULL,
+    seats
+)
