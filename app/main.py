@@ -1,4 +1,4 @@
-from fastapi import fastAPI, HTTPexception
+from fastapi import FastAPI, HTTPException
 from psycopg.rows import dict_row 
 
 
