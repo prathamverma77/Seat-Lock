@@ -15,16 +15,15 @@ CREATE TABLE IF NOT EXISTS events (
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Seats table (starter with one foreign key — finish the TODOs)
+-- Seats table (assisted fix)
 CREATE TABLE IF NOT EXISTS seats (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     event_id INTEGER NOT NULL REFERENCES events(id),
-    -- TODO: add a seat label/number (e.g., 'A1') and decide its type + NOT NULL
     seat_label VARCHAR(10) NOT NULL,
-    -- TODO: add a status column and constrain allowed values (CHECK vs ENUM)
-    status VARCHAR(10) ENUM('booked', 'available', 'held') NOT NULL
-    -- TODO: prevent duplicate seat labels within the same event (UNIQUE)
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    status VARCHAR(20) NOT NULL DEFAULT 'available'
+        CHECK (status IN ('available', 'held', 'booked')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (event_id, seat_label)
 );
 
 -- Bookings table (TODO: design this following the pattern above)
